@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador TXT</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#1e1e1e;
+    color:white;
+    padding:20px;
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    margin-top:20px;
+}
+
+th, td{
+    border:1px solid #444;
+    padding:10px;
+    text-align:left;
+}
+
+input[type="number"]{
+    width:120px;
+    padding:5px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 20px;
+    border:none;
+    background:#00a86b;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    font-size:16px;
+}
+
+button:hover{
+    background:#008f5a;
+}
+
+.box-total{
+    margin-top:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Gerador de Arquivo TXT</h2>
+
+<div class="box-total">
+
+<label>
+Valor TOTAL do fechamento:
+</label>
+
+<br><br>
+
+<input
+    type="number"
+    id="valorTotal"
+    step="0.01"
+    min="0"
+    placeholder="Digite o valor total"
+>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+    <th>Incluir</th>
+    <th>Matrícula</th>
+    <th>Nome</th>
+    <th>Valor</th>
+</tr>
+</thead>
+
+<tbody id="tabela">
+</tbody>
+
+</table>
+
+<button id="btnGerar">
+GERAR TXT
+</button>
+
+<script>
+
+const pessoas = [
+
+{
+    matricula: "00857",
+    nome: "ADINELSON TARCILIO"
+},
+
+{
+    matricula: "13657",
+    nome: "AGATHA ANGEL DE MORAES PRADO"
+},
+
+{
+    matricula: "12049",
+    nome: "ALESSANDRA DA COSTA CHAVES"
+},
+
+{
+    matricula: "13602",
+    nome: "ALEXANDRA MARA ALMEIDA"
+},
+
+{
+    matricula: "12734",
+    nome: "ALINE APARECIDA CORDEIRO"
+},
+
+{
+    matricula: "11755",
+    nome:"ANA CLAUDIA DOS SANTOS DIAS"
+},
+
+{
+    matricula: "00814",
+    nome: "ANA LUCIA ALVARENGA"
+},
+
+{
+    matricula:"12886",
+    nome: "ANA PAULA SILVA DE MORAES"
+},
+
+{
+    matricula:"13242",
+    nome:"ANANDA CARDOSO DE CAMPOS"
+},
+
+{
+    matricula:"12770",
+    nome:"ANDERSON FELISARDO DE MORAES"
+},
+
+{
+    matricula:"12334",
+    nome:"ANDREIA APARECIDA DE CARVALHO"
+},
+
+{
+    matricula:"12433",
+    nome:"ANGELA DE CASSIA CANDIA RODRIGUES MOTTA"
+},
+
+{
+    matricula:"12724",
+    nome:"ANGELA MARIA GRILO"
+},
+
+{
+    matricula:"12240",
+    nome:"ANGELITA FERNANDES MACIEL"
+},
+
+{
+    matricula:"12281",
+    nome:"ANTONIO CARLOS R PINTO"
+},
+
+{
+    matricula:"01455",
+    nome:"APARECIDA MARCIA REZENDE LAURINDO"
+},
+
+{
+    matricula:"12325",
+    nome:"BEATRIZ APARECIDA AMBROSIO ALVES"
+},
+
+{
+    matricula:"01306",
+    nome:"CAMILA APARECIDA DE MORAES PEREIRA"
+},
+
+{
+    matricula:"01513",
+    nome:"CARLOS ALBERTO DOS REIS"
+},
+
+{
+    matricula:"01542",
+    nome:"CARLOS EDUARDO CASSIANO"
+},
+
+{
+    matricula:"01110",
+    nome:"CARMEM MENDES DE FARIA PRADO"
+},
+
+{
+    matricula:"12274",
+    nome:"CAROLINA PAULA DA SILVA"
+},
+
+{
+    matricula:"12834",
+    nome:"CASSIA APARECIDA DOS SANTOS SILVA"
+},
+
+{
+    matricula:"01303",
+    nome:"CATIA SILENE PEDRO MAGALHAES"
+},
+
+{
+    matricula:"01307",
+    nome:"CESAR AUGUSTO MORAES OLIVEIRA"
+},
+
+{
+    matricula:"13170",
+    nome:"CLAUDIA PANE DE ARAUJO"
+},
+
+{
+    matricula:"01323",
+    nome:"CRISTINA RIBEIRO COUTO"
+},
+
+{
+    matricula:"13663",
+    nome:"DAIANA APARECIDA DE CANDIA MATOZO"
+},
+
+{
+    matricula:"13438",
+    nome:"DAIANE RAQUELI DE OLIVEIRA"
+},
+
+{
+    matricula:"12821",
+    nome:"DANIELA BORGES"
+},
+
+{
+    matricula:"13103",
+    nome:"EDLAINE DONIZETE BARBOSA"
+},
+
+{
+    matricula:"00923",
+    nome:"EGLE SIQUEIRA SOUSA"
+},
+
+{
+    matricula:"12241",
+    nome:"ELISETE APARECIDA DOS SANTOS"
+},
+
+{
+    matricula:"12758",
+    nome:"EVERSON DA LUZ PRADO"
+},
+
+{
+    matricula:"12787",
+    nome:"FABIANA MARCONDES LOPES"
+},
+
+{
+    matricula:"01520",
+    nome:"FABIANO RODRIGUES DO NASCIMENTO"
+},
+
+{
+    matricula:"12841",
+    nome:"FATIMA DO CARMO LEOPOLDINO"
+},
+
+{
+    matricula:"11661",
+    nome:"FATIMA RODRIGUES DA SILVA"
+},
+
+{
+    matricula:"01527",
+    nome:"GILVAN AVELINO DA SILVA"
+},
+
+{
+    matricula:"12288",
+    nome:"GISLAINE APARECIDA ANASTACIO DOS SANTOS"
+},
+
+{
+    matricula:"12219",
+    nome:"GISLAINE DO NASCIMENTO SIQUEIRA"
+},
+
+{
+    matricula:"01328",
+    nome:"GISLENE DO CARMO SOUZA G.S. SIMAO"
+},
+
+{
+    matricula:"01395",
+    nome:"ISABEL CRISTINA RAMOS"
+},
+
+{
+    matricula:"01095",
+    nome:"ITAMAR ANTONIO DA SILVA"
+},
+
+{
+    matricula:"13199",
+    nome:"IVANA CRISTINA DE ALMEIDA"
+},
+
+{
+    matricula:"13564",
+    nome:"JANAINA SEDOR SANTIAGO"
+},
+
+{
+    matricula:"01242",
+    nome:"JANETE APARECIDA GONCALVES"
+},
+
+{
+    matricula:"13649",
+    nome:"JESSICA FERNANDA DE LIMA QUEIROZ"
+},
+
+{
+    matricula:"01526",
+    nome:"JOAO LUIZ DE OLIVEIRA"
+},
+
+{
+    matricula:"13555",
+    nome:"JOAO VICTOR FELICIO COSTA"
+},
+
+{
+    matricula:"13122",
+    nome:"JOAO VITOR MORAES BORGES"
+},
+
+{
+    matricula:"11815",
+    nome:"JOSE APARECIDO ROSA DE SOUZA"
+},
+
+{
+    matricula:"01521",
+    nome:"JOSE DOMINGOS JUSTINO"
+},
+
+{
+    matricula:"12755",
+    nome:"JOSE DONIZETE DE MIRANDA"
+},
+
+{
+    matricula:"01094",
+    nome:"JOSE GERALDO MELQUIADES"
+},
+
+{
+    matricula:"12381",
+    nome:"JULIANA APARECIDA RAMOS NASCIMENTO"
+},
+
+{
+    matricula:"13123",
+    nome:"JULIANA DE MORAES CARDOSO"
+},
+
+{
+    matricula:"01104",
+    nome:"JULIO FERNANDES DE SOUSA"
+},
+
+{
+    matricula:"13120",
+    nome:"LARISSA BERNARDO SANTOS"
+},
+
+{
+    matricula:"13287",
+    nome:"LILIAN LEMES FERREIRA BRASILINO"
+},
+
+{
+    matricula:"12205",
+    nome:"LUANA ALVES DA SILVA"
+},
+
+{
+    matricula:"12435",
+    nome:"LUCIANA DE BARROS"
+},
+
+{
+    matricula:"12756",
+    nome:"LUCIANO HILARIO DO PRADO"
+},
+
+{
+    matricula:"12933",
+    nome:"LUCIANO RICARDO DE LIMA"
+},
+
+{
+    matricula:"11867",
+    nome:"LUCIMARA APARECIDA CHAVES DE OLIVEIRA"
+},
+
+{
+    matricula:"13448",
+    nome:"LUZIA APARECIDA DA COSTA"
+},
+
+{
+    matricula:"12332",
+    nome:"MALVINA APARECIDA DE M LEITE"
+},
+
+{
+    matricula:"11794",
+    nome:"MARA ELISA MACHADO DA CONCEICAO"
+},
+
+{
+    matricula:"12742",
+    nome:"MARCIA ALVES DOS SANTOS"
+},
+
+{
+    matricula:"00797",
+    nome:"MARCIA APARECIDA CAMPOS SIQUEIRA CHAVES"
+},
+
+{
+    matricula:"11689",
+    nome:"MARCIA CRISTINA GALVAO ALVES"
+},
+
+{
+    matricula:"12242",
+    nome:"MARIA DAS GRACAS DA SILVA"
+},
+
+{
+    matricula:"12285",
+    nome:"MARIA INES DE ARAUJO"
+},
+
+{
+    matricula:"12334",
+    nome:"MARIA IRENE RIBEIRO DE CAMPOS"
+},
+
+{
+    matricula:"13475",
+    nome:"MARIA LARA DE OLIVEIRA CONTI"
+},
+
+{
+    matricula:"12336",
+    nome:"MARILENE APARECIDA OLIVEIRA SANTOS"
+},
+
+{
+    matricula:"12347",
+    nome:"MARIO QUINA DOS SANTOS"
+},
+
+{
+    matricula:"12251",
+    nome:"MARLENE APARECIDA MIRANDA"
+},
+
+{
+    matricula:"12341",
+    nome:"MARLENE DA SILVA"
+},
+
+{
+    matricula:"01333",
+    nome:"MARLENE GONCALVES"
+},
+
+{
+    matricula:"12248",
+    nome:"MARLENE NARCIZO"
+},
+
+{
+    matricula:"12757",
+    nome:"MAURI DOS SANTOS"
+},
+
+{
+    matricula:"01514",
+    nome:"MAURICIO NUNES BICUDO"
+},
+
+{
+    matricula:"13084",
+    nome:"MICHELI DE MORAES BARBOSA"
+},
+
+{
+    matricula:"13144",
+    nome:"MILEIDE CRISTINA DA SILVA"
+},
+
+{
+    matricula:"12744",
+    nome:"MIRLENE MOREIRA MELO"
+},
+
+{
+    matricula:"12717",
+    nome:"MILTON LANDIN CASSAL JUNIOR"
+},
+
+{
+    matricula:"12315",
+    nome:"MONICA ROSA DE ARAUJO"
+},
+
+{
+    matricula:"01240",
+    nome:"MURILO AUGUSTO FLORENCIO"
+},
+
+{
+    matricula:"11637",
+    nome:"NELSON CARDOSO DE GODOY JUNIOR"
+},
+
+{
+    matricula:"12413",
+    nome:"PATRICIA BRAGA NOGUEIRA SOUZA"
+},
+
+{
+    matricula:"13394",
+    nome:"PATRICIA MARTINS DE SOUSA SILVA"
+},
+
+{
+    matricula:"12192",
+    nome:"PAULA VANESSA VIERA CABRAL DOS SANTOS"
+},
+
+{
+    matricula:"01287",
+    nome:"RAQUEL OLIVEIRA DOS REIS"
+},
+
+{
+    matricula:"13104",
+    nome:"RENATA ALMEIDA"
+},
+
+{
+    matricula:"00873",
+    nome:"ROSA DE OLIVEIRA"
+},
+
+{
+    matricula:"11745",
+    nome:"ROSANA APARECIDA FELIPE DOS SANTOS"
+},
+
+{
+    matricula:"01450",
+    nome:"ROSANGELA DE OLIVEIRA"
+},
+
+{
+    matricula:"12772",
+    nome:"RUDINEI DA SILVA"
+},
+
+{
+    matricula:"13124",
+    nome:"SABRINA MORAES CARDOSO GIUDICE"
+},
+
+{
+    matricula:"12339",
+    nome:"SANDRA APARECIDA DE JESUS"
+},
+
+{
+    matricula:"12247",
+    nome:"SANDRA ROSANA DA SILVA"
+},
+
+{
+    matricula:"12033",
+    nome:"SANTILIA RAMOS BICUDO COELHO"
+},
+
+{
+    matricula:"13778",
+    nome:"SERGIO LAVECCHIA CHAVES DE SOUSA"
+},
+
+{
+    matricula:"12034",
+    nome:"SHIRLEY APARECIDA DE JESUS"
+},
+
+{
+    matricula:"12227",
+    nome:"SILVANA ANTUNES DA SILVA NASCIMENTO"
+},
+
+{
+    matricula:"01086",
+    nome:"SIMONE APARECIDA DA SILVA"
+},
+
+{
+    matricula:"13686",
+    nome:"SOLANGE MACHADO DA SILVA"
+},
+
+{
+    matricula:"12213",
+    nome:"TALITA PEREIRA"
+},
+
+{
+    matricula:"12263",
+    nome:"TAYANA UNGER"
+},
+
+{
+    matricula:"11655",
+    nome:"THIAGO TONEL DE OLIVEIRA"
+},
+
+{
+    matricula:"01511",
+    nome:"VALDINEI CARLOS DE ALMEIDA"
+},
+
+{
+    matricula:"01322",
+    nome:"VALERIA APARECIDA DE CANDIO"
+},
+
+{
+    matricula:"01373",
+    nome:"VERA DE ARAUJO"
+},
+
+{
+    matricula:"12217",
+    nome:"VIVANE CRISTINA DE OLIVEIRA"
+},
+
+{
+    matricula:"12239",
+    nome:"WANDERLEIA DOS SANTOS BICUDO"
+},
+
+{
+    matricula:"01256",
+    nome:"WALDEMAR AUGUSTO MIRANDA"
+},
+
+{
+    matricula:"01966",
+    nome:"WILSON CHAVES DE SOUSA"
+},
+
+{
+    matricula:"13660",
+    nome:"YOANA MARIZZE DA SILVA PAIVA"
+}
+];
+
+const tabela = document.getElementById("tabela");
+
+pessoas.forEach((pessoa, i) => {
+
+    const linha = document.createElement("tr");
+
+    linha.innerHTML = `
+    
+        <td>
+            <input 
+                type="checkbox"
+                id="check_${i}"
+            >
+        </td>
+
+        <td>${pessoa.matricula}</td>
+
+        <td>${pessoa.nome}</td>
+
+        <td>
+            <input
+                type="number"
+                id="valor_${i}"
+                step="0.01"
+                min="0"
+                placeholder="0,00"
+            >
+        </td>
+    
+    `;
+
+    tabela.appendChild(linha);
+
+});
+
+document
+.getElementById("btnGerar")
+.addEventListener("click", gerarTXT);
+
+function formatarValor(valor){
+
+    valor = parseFloat(valor || 0)
+    .toFixed(2);
+
+    valor = valor.replace(".", "");
+
+    return valor.padStart(10, "0");
+
+}
+
+function gerarTXT(){
+
+    let linhas = [];
+
+    // CABEÇALHO FIXO
+    linhas.push(
+"0046694121000181MUNICÍPIO DE SANTA BRANCA                                   0000000001"
+    );
+
+    let contadorFuncionarios = 0;
+
+    pessoas.forEach((pessoa, i) => {
+
+        const marcado = document
+        .getElementById(`check_${i}`)
+        .checked;
+
+        if(!marcado){
+            return;
+        }
+
+        contadorFuncionarios++;
+
+        let valor = document
+        .getElementById(`valor_${i}`)
+        .value;
+
+        valor = formatarValor(valor);
+
+        const valorFormatado = String(valor)
+        .padStart(12, "0");
+
+        const numeroLinha = String(contadorFuncionarios + 1)
+        .padStart(8, "0");
+
+        const nome = pessoa.nome.padEnd(50, " ");
+
+        let linhaFinal =
+`100000${pessoa.matricula}${nome}0000001356${valorFormatado}${numeroLinha}`;
+
+        linhas.push(linhaFinal);
+
+    });
+
+    // TOTAL FINAL
+    let valorTotal = document
+    .getElementById("valorTotal")
+    .value;
+
+    valorTotal = formatarValor(valorTotal);
+
+    // quantidade total de linhas
+    // cabeçalho + funcionários + rodapé
+    let totalLinhas = contadorFuncionarios + 2;
+
+    let qtdFuncionarios = String(contadorFuncionarios)
+    .padStart(3, "0");
+
+    let numeroUltimaLinha = String(totalLinhas)
+    .padStart(10, "0");
+
+    let rodape =
+`90000000${qtdFuncionarios}00000${valorTotal}                                                          ${numeroUltimaLinha}`;
+
+    linhas.push(rodape);
+
+    const conteudo = linhas.join("\n");
+
+    const blob = new Blob(
+        [conteudo],
+        { type: "text/plain" }
+    );
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "arquivo.txt";
+
+    link.click();
+
+}
+
+</script>
+
+</body>
+</html>
